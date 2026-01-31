@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffdbac;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e0b17d;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="hair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f6e05e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d69e2e;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="95" fill="#742a2a" stroke="#9b2c2c" stroke-width="5"/>
+  <!-- Hair (Back) -->
+  <path d="M50,70 Q100,10 150,70 L160,160 Q100,180 40,160 Z" fill="url(#hair)"/>
+  <!-- Face -->
+  <ellipse cx="100" cy="95" rx="40" ry="50" fill="url(#skin)"/>
+  <!-- Eyes -->
+  <circle cx="85" cy="90" r="5" fill="#2d3748"/>
+  <circle cx="115" cy="90" r="5" fill="#2d3748"/>
+  <!-- Mouth -->
+  <path d="M90,115 Q100,120 110,115" stroke="#c53030" stroke-width="2" fill="none"/>
+  <!-- Hair (Front) -->
+  <path d="M50,70 Q20,100 40,140 M150,70 Q180,100 160,140" fill="none" stroke="url(#hair)" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="./styles.css">
+  <title>RPG - Dragon Repeller</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="startScreen" class="overlay">
+    <div class="modal">
+      <h1>Welcome, Hero</h1>
+      <p>Enter your name to begin your adventure:</p>
+      <input type="text" id="playerNameInput" placeholder="Your Name" value="Hero" />
+
+      <p>Choose your character:</p>
+      <div class="gender-selection">
+        <div class="gender-option selected" data-gender="male">
+          <img src="assets/player_male.png" alt="Male" class="gender-img" onerror="this.src='assets/enemy_slime.png'" />
+          <span>Male</span>
+        </div>
+        <div class="gender-option" data-gender="female">
+          <img src="assets/player_female.png" alt="Female" class="gender-img"
+            onerror="this.src='assets/enemy_slime.png'" />
+          <span>Female</span>
+        </div>
+      </div>
+
+      <button id="startGameBtn">Start Quest</button>
+    </div>
+  </div>
+
+  <div id="game">
+    <div id="stats">
+      <img id="playerAvatar" src="" alt="Avatar" class="avatar-img" />
+      <div class="stats-text">
+        <span class="stat">Name: <strong><span id="playerName">Hero</span></strong></span>
+        <span class="stat">XP: <strong><span id="xpText">0</span></strong></span>
+        <span class="stat">Health: <strong><span id="healthText">100</span></strong></span>
+        <span class="stat">Gold: <strong><span id="goldText">50</span></strong></span>
+      </div>
+    </div>
+
+    <div id="scene">
+      <img id="sceneImage" src="assets/loc_town.png" alt="Location" />
+    </div>
+
+    <div id="text">
+      Welcome to Dragon Repeller. You must defeat the dragon that is preventing people from leaving the town. You are in
+      the town square. Where do you want to go? Use the buttons below.
+    </div>
+
+    <div id="controls">
+      <button id="button1">Go to store</button>
+      <button id="button2">Go to cave</button>
+      <button id="button3">Go to forest</button>
+    </div>
+
+    <div id="monsterStats" style="display:none;">
+      <h3 id="monsterName" class="monster-name">Monster</h3>
+      <img id="monsterImage" src="" alt="Monster" style="display:none" />
+      <div class="health-bar-container">
+        <div id="monsterHealthBar" class="health-bar" style="width: 100%;"></div>
+      </div>
+      <div style="font-size: 0.9rem; color: var(--text-muted);">
+        HP: <span id="monsterHealthText"></span>
+      </div>
+    </div>
+
+    <div id="inventoryPanel" class="side-panel">
+      <h4 style="margin: 0 0 10px 0; color: var(--accent);">Inventory</h4>
+      <div id="inventory" class="inventory-grid">
+        <!-- Inventory items will be injected here -->
+      </div>
+    </div>
+  </div>
+  <script src="./script.js"></script>
+</body>
+
+</html>

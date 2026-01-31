@@ -1,0 +1,540 @@
+/* styles.css - Premium RPG Style */
+:root {
+  /* Dark & Vibrant Palette */
+  --bg-dark: #050b14;
+  --bg-panel: rgba(16, 24, 40, 0.7);
+  --primary: #3b82f6;
+  /* Bright Blue */
+  --primary-glow: rgba(59, 130, 246, 0.5);
+  --accent: #8b5cf6;
+  /* Violet */
+  --accent-glow: rgba(139, 92, 246, 0.5);
+  --danger: #ef4444;
+  /* Red */
+  --danger-glow: rgba(239, 68, 68, 0.5);
+  --success: #10b981;
+  /* Emerald */
+  --gold: #f59e0b;
+  /* Amber */
+  --gold-glow: rgba(245, 158, 11, 0.4);
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+
+  /* Glassmorphism */
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --blur: 16px;
+
+  --radius: 16px;
+  --shadow-lg: 0 10px 40px -10px rgba(0, 0, 0, 0.7);
+
+  font-family: 'Outfit', 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background-color: var(--bg-dark);
+  background: radial-gradient(circle at 50% 0%, #1e293b 0%, var(--bg-dark) 80%);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  /* Prevent scrolling on full screen game */
+}
+
+.app,
+#game {
+  width: 100%;
+  max-width: 1000px;
+  height: 90vh;
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  grid-template-rows: auto 1fr auto;
+  gap: 20px;
+  padding: 20px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Layout Areas */
+#stats {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  /* Center items vertically */
+  justify-content: flex-start;
+  /* Align to left */
+  gap: 20px;
+  /* Space between avatar and stats */
+  background: var(--bg-panel);
+  backdrop-filter: blur(var(--blur));
+  padding: 15px;
+  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg);
+}
+
+.stats-text {
+  display: flex;
+  flex: 1;
+  justify-content: space-around;
+}
+
+.avatar-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 10px var(--primary-glow);
+  object-fit: cover;
+  background: #000;
+}
+
+.gender-selection {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.gender-option {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 15px;
+  width: 100px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.gender-option:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.gender-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  margin-bottom: 5px;
+}
+
+.gender-option.selected .gender-img {
+  border-color: var(--primary);
+}
+
+.gender-option.selected {
+  border-color: var(--primary);
+  background: rgba(59, 130, 246, 0.2);
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+#text {
+  grid-column: 1 / 2;
+  grid-row: 3 / 4;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-main);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#scene {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  width: 100%;
+  height: 300px;
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+#scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease-in-out;
+}
+
+#controls {
+  grid-column: 1 / 2;
+  grid-row: 4 / 5;
+  display: flex;
+  gap: 12px;
+}
+
+#monsterStats,
+.side-panel {
+  grid-column: 2 / 3;
+  grid-row: 2 / 5;
+  background: var(--bg-panel);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+#monsterImage {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--glass-border);
+}
+
+/* Stats Styling */
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.stat strong {
+  font-size: 1.4rem;
+  color: var(--text-main);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+#xpText {
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+#healthText {
+  color: var(--success);
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+#goldText {
+  color: var(--gold);
+  text-shadow: 0 0 10px var(--gold-glow);
+}
+
+/* Buttons */
+button {
+  flex: 1;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+button:hover {
+  background: var(--glass);
+  border-color: var(--primary);
+  box-shadow: 0 0 15px var(--primary-glow);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Specific button colors if needed, but keeping unified premium look is better. 
+   Maybe slight tints? */
+#button1:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+#button2:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+#button3:hover {
+  border-color: var(--danger);
+  box-shadow: 0 0 15px var(--danger-glow);
+}
+
+/* Monster Stats Panel */
+
+/* Start Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(10px);
+}
+
+.modal {
+  background: var(--bg-panel);
+  padding: 40px;
+  border-radius: var(--radius);
+  border: 1px solid var(--primary);
+  text-align: center;
+  box-shadow: 0 0 50px rgba(59, 130, 246, 0.3);
+}
+
+.modal input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  margin: 20px 0;
+  font-size: 1.1rem;
+  width: 100%;
+}
+
+.modal button {
+  width: 100%;
+  background: var(--primary);
+  color: white;
+}
+
+/* Inventory Grid */
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.inventory-slot {
+  aspect-ratio: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.inventory-slot:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent);
+}
+
+.inventory-slot img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
+}
+
+
+/* Monster Stats Panel */
+#monsterStats {
+  /* reusing side-panel grid placement but specific styles */
+  display: none;
+  /* Hidden by default */
+  text-align: center;
+  border: 1px solid var(--danger);
+  box-shadow: 0 0 20px var(--danger-glow), inset 0 0 20px rgba(239, 68, 68, 0.1);
+  animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+.monster-name {
+  font-size: 1.5rem;
+  color: var(--danger);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.health-bar-container {
+  width: 100%;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.health-bar {
+  height: 100%;
+  background: var(--danger);
+  width: 100%;
+  /* JS will adjust this */
+  box-shadow: 0 0 10px var(--danger);
+  transition: width 0.3s ease;
+}
+
+/* Animations */
+@keyframes shake {
+  0% {
+    transform: translate(1px, 1px) rotate(0deg);
+  }
+
+  10% {
+    transform: translate(-1px, -2px) rotate(-1deg);
+  }
+
+  20% {
+    transform: translate(-3px, 0px) rotate(1deg);
+  }
+
+  30% {
+    transform: translate(3px, 2px) rotate(0deg);
+  }
+
+  40% {
+    transform: translate(1px, -1px) rotate(1deg);
+  }
+
+  50% {
+    transform: translate(-1px, 2px) rotate(-1deg);
+  }
+
+  60% {
+    transform: translate(-3px, 1px) rotate(0deg);
+  }
+
+  70% {
+    transform: translate(3px, 1px) rotate(-1deg);
+  }
+
+  80% {
+    transform: translate(-1px, -1px) rotate(1deg);
+  }
+
+  90% {
+    transform: translate(1px, 2px) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(1px, -2px) rotate(-1deg);
+  }
+}
+
+.shake {
+  animation: shake 0.5s;
+}
+
+.damage-text {
+  position: fixed;
+  color: #ff4444;
+  font-weight: bold;
+  font-size: 1.5rem;
+  pointer-events: none;
+  animation: floatUp 1s forwards;
+  text-shadow: 2px 2px 0 #000;
+  z-index: 1000;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shake {
+
+  10%,
+  90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+
+  20%,
+  80% {
+    transform: translate3d(2px, 0, 0);
+  }
+
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+
+  40%,
+  60% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+.damage-text {
+  color: var(--danger);
+  animation: floatUp 1s ease-out forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+  .app,
+  #game {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  #monsterStats,
+  .side-panel {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    /* let it flow */
+  }
+
+  #controls {
+    flex-direction: column;
+  }
+}
